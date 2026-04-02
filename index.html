@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #fff0f5;
+  color: #333;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+.page { text-align: center; width: 100%; max-width: 500px; }
+.hidden { display: none; }
+
+h1, h2 { animation: fadeIn 1.5s ease; }
+h1 { font-size: 3rem; margin-bottom: 10px; color: #ff4d6d; }
+p { opacity: 0.85; }
+button {
+  margin-top: 20px;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 30px;
+  background: #ff4d6d;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.2s;
+}
+button:hover { transform: scale(1.1); }
+
+/* Cake Styles */
+.cake { margin-top: 50px; position: relative; }
+.layer1 { width: 220px; height: 70px; background: #ffb3c6; border-radius: 20px; margin: auto; box-shadow: inset 0 -8px rgba(0,0,0,0.1);}
+.layer2 { width: 160px; height: 55px; background: #ff8aa6; border-radius: 20px; position: absolute; top: -45px; left: 50%; transform: translateX(-50%);}
+.candles { position: absolute; top: -70px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px;}
+.candle { width: 8px; height: 35px; background: #fcd7b6; border-radius: 3px; position: relative; cursor: pointer;}
+.flame { width: 8px; height: 8px; background: orange; border-radius: 50%; position: absolute; top: -10px; animation: flicker 0.3s infinite;}
+.heart { position: absolute; font-size: 1.5rem; animation: float 4s linear forwards; }
+
+/* Animations */
+@keyframes fadeIn { from {opacity:0; transform:translateY(20px);} to {opacity:1; transform:translateY(0);} }
+@keyframes flicker { 0%{transform:scale(1);}50%{transform:scale(1.4);}100%{transform:scale(1);} }
+@keyframes float { 0%{transform:translateY(0); opacity:1;}100%{transform:translateY(-250px); opacity:0;} }
+
+/* Word for You Styles */
+#letterBox {
+  width: 90%;
+  max-width: 450px;
+  min-height: 250px;
+  border-radius: 20px;
+  border: 1px solid #ffb3c6;
+  padding: 20px;
+  font-size: 1.1rem;
+  background: #fff0f5;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+  text-align: left;
+  white-space: pre-wrap;
+}
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="C:\Users\htutt\Desktop\Computer Science\Brithday\seasons - wave to earth.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Page 1: Start -->
+<div class="page" id="pageStart">
+  <h1>Happy Birthday ❤️</h1>
+  <img src="https://imgs.search.brave.com/aixzqmwRpGyn4QtJ0GPBxftFFh-L3sM8KmUH_nVh41A/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS50ZW5vci5jb20v/NjNJRU5XNjA1czBB/QUFBbS9kdWR1LXR3/aXN0aW5nLWRhbmNl/LndlYnA" alt="">
+  <p>Tap to begin</p>
+  <button onclick="showPage('pageCake')">Start</button>
+</div>
+
+<!-- Page 2: Cake Game -->
+<div class="page hidden" id="pageCake">
+  <div class="cake">
+    <div class="candles" id="candles"></div>
+    <div class="layer2"></div>
+    <div class="layer1"></div>
+  </div>
+  <p>Tap all candles</p>
+  <img src="https://imgs.search.brave.com/xRWh57j6RcAorINkAJ5WetQPH2XDc2Ow8lSQQRX_rwk/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS50ZW5vci5jb20v/ci1PMnhiZlRFV0lB/QUFBbS9iZWFyLWRh/bmNlLW5vLWJhY2tn/cm91bmQud2VicA" alt="">
+</div>
+
+<!-- Page 3: Word for You -->
+<div class="page hidden" id="pageWord">
+  <h2>Word for You ✨</h2>
+  <div id="letterBox">
+ပျော်ရွှင်စရာမွေးနေ့လေးဖြစ်ပါစေဗျ။ တကယ်တော့ ကျွန်တော်ဒါလေးကိုညကပေးမို့မလို့ဆိုပြီးတော့ စီစဉ်ထားပေမယ့် code တွေ error တက်လူကလဲအိပ်ချင်နေတာနဲ့ ပေးပို့ဖို့ မဖြစ်နိုင်တော့ပဲဖြစ်သွားတယ်။ ဘာပဲဖြစ်ဖြစ် I hope you like this virtual gift. Happy Birthday. 
+
+Your Dearest, 
+anonymous 
+  </div>
+  <button onclick="showPage('pageFinal')">Next</button> <br>
+  <img src="https://imgs.search.brave.com/agz5cfIdzLTCX7Up8hNSMUX5w92DGTXeihhOfRMaBJk/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS50ZW5vci5jb20v/LWFXNzNPVlV0eVlB/QUFBbS90a3RoYW8y/MTktYnVidWR1ZHUu/d2VicA" alt="">
+</div>
+
+<!-- Page 4: Final Message -->
+<div class="page hidden" id="pageFinal">
+  <p>Thank youuuu... I hope this little surprise brings you joy. ❤️</p>
+  <img src="https://imgs.search.brave.com/agz5cfIdzLTCX7Up8hNSMUX5w92DGTXeihhOfRMaBJk/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS50ZW5vci5jb20v/LWFXNzNPVlV0eVlB/QUFBbS90a3RoYW8y/MTktYnVidWR1ZHUu/d2VicA" alt=""> <br>
+  <button onclick="showPage('pageStart')">Restart</button>
+</div>
+
+<script>
+/* Page Navigation */
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  if(id==='pageCake') createCandles();
+  if(id==='pageStart') document.getElementById('bgMusic').play();
+}
+
+/* Cake Game */
+let total=7, blown=0;
+function createCandles(){
+  blown=0;
+  const wrap=document.getElementById('candles'); wrap.innerHTML='';
+  for(let i=0;i<total;i++){
+    let c=document.createElement('div'); c.className='candle';
+    let f=document.createElement('div'); f.className='flame';
+    c.appendChild(f);
+    c.onclick=()=>{
+      if(f.style.display!=='none'){ f.style.display='none'; blown++; heart();}
+      if(blown===total){ setTimeout(()=>showPage('pageWord'),500);}
+    }
+    wrap.appendChild(c);
+  }
+}
+function heart(){
+  let h=document.createElement('div'); h.className='heart'; h.innerText='❤️';
+  h.style.left=Math.random()*window.innerWidth+'px';
+  h.style.top='60%';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),4000);
+}
+</script>
+</body>
+</html>
